@@ -28,7 +28,7 @@ export const apiClient = axios.create({
   },
 })
 
-// Automatically append Bearer JWT token to all requests if present in localStorage
+// Automatically append Bearer JWT token to all requests if present in localStorage 
 apiClient.interceptors.request.use(
   (config) => {
     if (typeof window !== 'undefined') {
