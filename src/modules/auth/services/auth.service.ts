@@ -27,11 +27,6 @@ export class AuthService {
     return data.data
   }
 
-  static async devLogin(role: UserRole): Promise<AuthResponseDto> {
-    const { data } = await apiClient.post<{ data: AuthResponseDto }>('/auth/dev-login', { role })
-    return data.data
-  }
-
   static async getProfile(): Promise<User> {
     const { data } = await apiClient.get<{ data: User }>('/users/profile')
     return data.data

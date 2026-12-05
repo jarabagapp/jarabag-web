@@ -32,11 +32,6 @@ async function handleSubmit() {
   await auth.requestOtp(phone.value, selectedRole.value)
   router.push('/auth/verify')
 }
-
-function quickLogin(role: UserRole) {
-  auth.devLogin(role)
-  router.push(role === 'vendor' ? '/vendor' : '/')
-}
 </script>
 
 <template>
@@ -102,26 +97,6 @@ function quickLogin(role: UserRole) {
           Continue with Phone
         </BaseButton>
       </form>
-
-      <!-- Divider -->
-      <div class="flex items-center gap-4 my-6">
-        <div class="flex-1 h-px bg-[var(--border-default)]"></div>
-        <span class="text-xs text-[var(--text-tertiary)] uppercase tracking-wider">or</span>
-        <div class="flex-1 h-px bg-[var(--border-default)]"></div>
-      </div>
-
-      <!-- Quick login for demo -->
-      <div class="flex flex-col gap-2">
-        <p class="text-xs text-[var(--text-tertiary)] text-center mb-1">Quick demo login</p>
-        <div class="flex gap-2">
-          <BaseButton variant="secondary" size="sm" class="flex-1" @click="quickLogin('consumer')">
-            🍽️ As Consumer
-          </BaseButton>
-          <BaseButton variant="secondary" size="sm" class="flex-1" @click="quickLogin('vendor')">
-            🏪 As Vendor
-          </BaseButton>
-        </div>
-      </div>
 
       <!-- Sign up link -->
       <p class="text-center text-sm text-[var(--text-secondary)] mt-6">

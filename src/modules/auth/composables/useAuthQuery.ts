@@ -34,17 +34,6 @@ export function useVerifyOtpMutation() {
   })
 }
 
-export function useDevLoginMutation() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (role: UserRole) => AuthService.devLogin(role),
-    onSuccess: (data) => {
-      // Seed user profile directly into query cache upon success
-      queryClient.setQueryData(authKeys.profile(), data.user)
-    },
-  })
-}
-
 export function useUpdateProfileMutation() {
   const queryClient = useQueryClient()
   return useMutation({

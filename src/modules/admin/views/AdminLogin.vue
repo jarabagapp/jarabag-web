@@ -59,27 +59,6 @@ const handleLogin = async () => {
     loading.value = false
   }
 }
-
-const isDev = import.meta.env.DEV
-
-// Dev login helper
-const handleDevLogin = async (role: 'admin' | 'superadmin') => {
-  loading.value = true
-  error.value = ''
-  try {
-    await authStore.devLogin(role)
-    if (authStore.user?.role === 'admin' || authStore.user?.role === 'superadmin') {
-      router.push(getTargetRoute())
-    } else {
-      error.value = 'Bypass role returned is not admin-level.'
-      authStore.logout()
-    }
-  } catch (err: any) {
-    error.value = err?.response?.data?.message || 'Dev login failed'
-  } finally {
-    loading.value = false
-  }
-}
 </script>
 
 <template>
@@ -146,27 +125,6 @@ const handleDevLogin = async (role: 'admin' | 'superadmin') => {
             </button>
           </div>
         </form>
-
-        <!-- Dev Bypass Tool (Development only — never shown in production) -->
-        <div v-if="isDev" class="mt-8 border-t border-neutral-800 pt-6">
-          <p class="text-xs font-bold uppercase tracking-wider text-neutral-400 text-center mb-4">
-            🛠️ Developer Quick Bypass
-          </p>
-          <div class="grid grid-cols-2 gap-4">
-            <button
-              @click="handleDevLogin('admin')"
-              class="px-4 py-2 text-xs font-semibold bg-neutral-950 border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-800 rounded-lg text-neutral-300"
-            >
-              Mock Standard Admin
-            </button>
-            <button
-              @click="handleDevLogin('superadmin')"
-              class="px-4 py-2 text-xs font-semibold bg-neutral-950 border border-neutral-800 hover:border-neutral-700 hover:bg-orange-500/20 rounded-lg text-neutral-300 hover:text-orange-500"
-            >
-              Mock Super Admin
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   </div>
