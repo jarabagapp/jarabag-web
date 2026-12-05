@@ -47,7 +47,7 @@ apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     const reqUrl = String(error?.config?.url || '')
-    const isAuthAttempt = reqUrl.includes('/auth/login') || reqUrl.includes('/auth/dev-login')
+    const isAuthAttempt = reqUrl.includes('/auth/login')
 
     if (error?.response?.status === 401 && !isAuthAttempt && typeof window !== 'undefined') {
       localStorage.removeItem('jarabag_access_token')

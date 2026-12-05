@@ -112,29 +112,6 @@ export const useAuthStore = defineStore('auth', () => {
     return authStep.value === 'authenticated'
   }
 
-  /**
-   * Quick login for dev/demo via NestJS Dev-Login endpoint
-   */
-  async function devLogin(role: UserRole = 'consumer') {
-    isLoading.value = true
-    try {
-      const data = await AuthService.devLogin(role)
-      if (data && data.accessToken) {
-        if (typeof window !== 'undefined') {
-          localStorage.setItem('jarabag_access_token', data.accessToken)
-        }
-        user.value = data.user
-        authStep.value = 'authenticated'
-        persist()
-      }
-    } catch (err) {
-      console.error('Dev login failed:', err)
-      throw err
-    } finally {
-      isLoading.value = false
-    }
-  }
-
   function logout() {
     user.value = null
     authStep.value = 'idle'
@@ -170,7 +147,6 @@ export const useAuthStore = defineStore('auth', () => {
     persist,
     requestOtp,
     verifyOtp,
-    devLogin,
     logout,
     updateProfile,
   }
