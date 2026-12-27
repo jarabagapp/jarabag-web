@@ -131,4 +131,36 @@ describe('Router & Navigation Guards', () => {
     await router.push('/some-non-existent-page')
     expect(router.currentRoute.value.name).toBe('not-found')
   })
+
+  it('allows superadmin on /admin/audit-logs but redirects standard admin to /admin', async () => {
+    const auth = useAuthStore()
+    auth.authStep = 'authenticated'
+
+    auth.user = {
+      id: 'admin-standard',
+      name: 'Standard Admin',
+      email: 'ops@jarabag.com',
+      phone: '+2348000000002',
+      role: 'admin',
+      walletBalance: 0,
+      createdAt: new Date().toISOString(),
+    }
+
+    await router.push('/admin/audit-logs')
+    expect(router.currentRoute.value.path).toBe('/admin')
+
+    auth.user = {
+      id: 'superadmin-1',
+      name: 'Super Admin',
+      email: 'super@jarabag.com',
+      phone: '+2348000000003',
+      role: 'superadmin',
+      walletBalance: 0,
+      createdAt: new Date().toISOString(),
+    }
+
+    await router.push('/admin/audit-logs')
+    expect(router.currentRoute.value.path).toBe('/admin/audit-logs')
+    expect(router.currentRoute.value.name).toBe('admin-audit-logs')
+  })
 })

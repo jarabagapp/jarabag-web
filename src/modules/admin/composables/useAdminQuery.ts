@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { AdminService } from '../services/admin.service'
 import type {
   ListParams,
+  AuditLogListParams,
   ResolveDisputePayload,
   BroadcastNotificationPayload,
 } from '../services/admin.service'
@@ -14,6 +15,7 @@ export const adminKeys = {
   settings: () => [...adminKeys.all, 'settings'] as const,
   users: (params: ListParams) => [...adminKeys.all, 'users', params] as const,
   roles: () => [...adminKeys.all, 'roles'] as const,
+  auditLogs: (params: AuditLogListParams) => [...adminKeys.all, 'auditLogs', params] as const,
   vendors: (params: ListParams) => [...adminKeys.all, 'vendors', params] as const,
   bags: (params: ListParams) => [...adminKeys.all, 'bags', params] as const,
   transactions: (params: ListParams) => [...adminKeys.all, 'transactions', params] as const,
@@ -74,6 +76,7 @@ export function useCreateAdmin() {
     mutationFn: AdminService.createAdmin,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'users'] })
+      queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'auditLogs'] })
     },
   })
 }
@@ -90,6 +93,7 @@ export function useUpdateAdminPermissions() {
     }) => AdminService.updateAdminPermissions(id, dto),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'users'] })
+      queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'auditLogs'] })
     },
   })
 }
@@ -102,6 +106,7 @@ export function useToggleBlockUser() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'users'] })
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'bags'] })
+      queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'auditLogs'] })
       queryClient.invalidateQueries({ queryKey: adminKeys.walletStats() })
     },
   })
@@ -133,6 +138,7 @@ export function useToggleVerifyVendor() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'vendors'] })
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'bags'] })
+      queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'auditLogs'] })
       queryClient.invalidateQueries({ queryKey: adminKeys.walletStats() })
     },
   })
@@ -145,6 +151,7 @@ export function useUnsuspendVendor() {
       AdminService.unsuspendVendor(id, resetStrikes),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'vendors'] })
+      queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'auditLogs'] })
     },
   })
 }
@@ -172,6 +179,7 @@ export function useUpdateAdminBagStatus() {
     }) => AdminService.updateBagStatus(id, status, reason),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'bags'] })
+      queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'auditLogs'] })
       queryClient.invalidateQueries({ queryKey: adminKeys.stats() })
     },
   })
@@ -194,6 +202,7 @@ export function useOverrideBalance() {
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'transactions'] })
       queryClient.invalidateQueries({ queryKey: adminKeys.walletStats() })
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'users'] })
+      queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'auditLogs'] })
     },
   })
 }
@@ -215,6 +224,7 @@ export function useOverrideOrderStatus() {
       AdminService.overrideOrderStatus(id, status),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'orders'] })
+      queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'auditLogs'] })
       queryClient.invalidateQueries({ queryKey: adminKeys.stats() })
       queryClient.invalidateQueries({ queryKey: adminKeys.walletStats() })
     },
@@ -230,6 +240,7 @@ export function useResolveDispute() {
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'orders'] })
       queryClient.invalidateQueries({ queryKey: ['admin-orders'] })
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'vendors'] })
+      queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'auditLogs'] })
       queryClient.invalidateQueries({ queryKey: adminKeys.walletStats() })
     },
   })
@@ -262,6 +273,7 @@ export function useUpdateRole() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminKeys.roles() })
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'users'] })
+      queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'auditLogs'] })
     },
   })
 }
@@ -273,7 +285,17 @@ export function useDeleteRole() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminKeys.roles() })
       queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'users'] })
+      queryClient.invalidateQueries({ queryKey: [...adminKeys.all, 'auditLogs'] })
     },
+  })
+}
+
+// ─── Audit Logs ───
+
+export function useAdminAuditLogs(params: () => AuditLogListParams) {
+  return useQuery({
+    queryKey: computed(() => adminKeys.auditLogs(params())),
+    queryFn: () => AdminService.getAuditLogs(params()),
   })
 }
 

@@ -480,10 +480,10 @@ onMounted(() => {
 
   // Count-up Stats
   const statItems = [
-    { target: '#stat-meals', value: 15420, suffix: '+', formatted: '15,420+' },
-    { target: '#stat-savings', value: 24500000, prefix: '₦', suffix: '', formatted: '₦24,500,000' },
-    { target: '#stat-sellers', value: 150, suffix: '+', formatted: '150+' },
-    { target: '#stat-speed', value: 12, prefix: '~', suffix: ' Mins', formatted: '~12 Mins' }
+    { target: '#stat-meals', value: 70, prefix: 'Up to ', suffix: '%', formatted: 'Up to 70%' },
+    { target: '#stat-savings', value: 60, prefix: '< ', suffix: ' Secs', formatted: '< 60 Secs' },
+    { target: '#stat-sellers', value: 95, prefix: '', suffix: '%', formatted: '95%' },
+    { target: '#stat-speed', value: 100, prefix: '', suffix: '%', formatted: '100%' }
   ]
 
   const animateStats = () => {
@@ -1631,35 +1631,35 @@ onUnmounted(() => {
         class="py-20 transition-colors duration-500 relative z-20"
         aria-labelledby="stats-heading"
       >
-        <h2 id="stats-heading" class="sr-only">Platform Impact Statistics</h2>
+        <h2 id="stats-heading" class="sr-only">Platform Value Guarantees</h2>
         <div class="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center select-none">
           <div class="flex flex-col items-center">
             <div class="w-10 h-10 rounded-xl bg-[#E8621A]/10 flex items-center justify-center mb-3" aria-hidden="true">
               <PhShoppingBag weight="duotone" class="w-5 h-5 text-[#E8621A]" />
             </div>
-            <p id="stat-meals" class="text-4xl md:text-5xl font-black text-[#E8621A] font-display">15,420+</p>
-            <p :class="isDark ? 'text-[#D1CBC7]' : 'text-[#544E49]'" class="text-xs uppercase tracking-widest mt-2.5 font-bold">Meals Sold</p>
+            <p id="stat-meals" class="text-4xl md:text-5xl font-black text-[#E8621A] font-display">Up to 70%</p>
+            <p :class="isDark ? 'text-[#D1CBC7]' : 'text-[#544E49]'" class="text-xs uppercase tracking-widest mt-2.5 font-bold">Off Fresh Daily Meals</p>
           </div>
           <div class="flex flex-col items-center">
             <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-3" aria-hidden="true">
-              <PhCoins weight="duotone" class="w-5 h-5 text-emerald-500" />
+              <PhTimer weight="duotone" class="w-5 h-5 text-emerald-500" />
             </div>
-            <p id="stat-savings" class="text-4xl md:text-5xl font-black text-[#E8621A] font-display">₦24,500,000</p>
-            <p :class="isDark ? 'text-[#D1CBC7]' : 'text-[#544E49]'" class="text-xs uppercase tracking-widest mt-2.5 font-bold">Customer Savings</p>
+            <p id="stat-savings" class="text-4xl md:text-5xl font-black text-[#E8621A] font-display">&lt; 60 Secs</p>
+            <p :class="isDark ? 'text-[#D1CBC7]' : 'text-[#544E49]'" class="text-xs uppercase tracking-widest mt-2.5 font-bold">To Post a Meal Deal</p>
           </div>
           <div class="flex flex-col items-center">
             <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center mb-3" aria-hidden="true">
-              <PhStorefront weight="duotone" class="w-5 h-5 text-amber-500" />
+              <PhCoins weight="duotone" class="w-5 h-5 text-amber-500" />
             </div>
-            <p id="stat-sellers" class="text-4xl md:text-5xl font-black text-[#E8621A] font-display">150+</p>
-            <p :class="isDark ? 'text-[#D1CBC7]' : 'text-[#544E49]'" class="text-xs uppercase tracking-widest mt-2.5 font-bold">Active Sellers</p>
+            <p id="stat-sellers" class="text-4xl md:text-5xl font-black text-[#E8621A] font-display">95%</p>
+            <p :class="isDark ? 'text-[#D1CBC7]' : 'text-[#544E49]'" class="text-xs uppercase tracking-widest mt-2.5 font-bold">Payout Kept by Sellers</p>
           </div>
           <div class="flex flex-col items-center">
             <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center mb-3" aria-hidden="true">
-              <PhTimer weight="duotone" class="w-5 h-5 text-blue-500" />
+              <PhShieldCheck weight="duotone" class="w-5 h-5 text-blue-500" />
             </div>
-            <p id="stat-speed" class="text-4xl md:text-5xl font-black text-[#E8621A] font-display">~12 Mins</p>
-            <p :class="isDark ? 'text-[#D1CBC7]' : 'text-[#544E49]'" class="text-xs uppercase tracking-widest mt-2.5 font-bold">Avg. Sellout Time</p>
+            <p id="stat-speed" class="text-4xl md:text-5xl font-black text-[#E8621A] font-display">100%</p>
+            <p :class="isDark ? 'text-[#D1CBC7]' : 'text-[#544E49]'" class="text-xs uppercase tracking-widest mt-2.5 font-bold">4-Digit Code Protected</p>
           </div>
         </div>
       </section>
