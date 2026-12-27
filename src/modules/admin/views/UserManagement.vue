@@ -540,6 +540,15 @@ const handleEditRoleChange = () => {
                     Wallet
                   </router-link>
 
+                  <!-- Account Audit History (Superadmin) -->
+                  <router-link
+                    v-if="authStore.user?.role === 'superadmin'"
+                    :to="{ path: '/admin/audit-logs', query: { targetId: u.id, targetName: u.name } }"
+                    class="text-xs text-text-sub hover:text-text-main font-bold px-2 py-1 rounded hover:bg-surface-base transition-colors"
+                  >
+                    Audit
+                  </router-link>
+
                   <!-- Send Mail -->
                   <button
                     v-if="u.email"

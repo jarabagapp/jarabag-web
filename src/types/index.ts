@@ -241,3 +241,38 @@ export interface PlatformSettings {
   jaraPassMonthlyFee?: number
 }
 
+/* ─── Admin Audit Logs ─── */
+export interface AdminAuditLogChange {
+  before: any
+  after: any
+}
+
+export interface AdminActorSummary {
+  id: string
+  name: string
+  email: string
+  role: string
+}
+
+export interface AdminAuditLog {
+  id: string
+  actorId: string
+  actorName: string
+  actorEmail?: string
+  actorRole: string
+  action: string
+  targetType: 'user' | 'vendor'
+  targetId: string
+  targetUserId?: string
+  targetName: string
+  targetEmail?: string
+  targetRole?: string
+  summary: string
+  changes?: Record<string, AdminAuditLogChange>
+  metadata?: Record<string, any>
+  ipAddress?: string
+  userAgent?: string
+  createdAt: string
+  updatedAt?: string
+}
+

@@ -143,4 +143,30 @@ describe('VendorBroadcastShowcase Component integration', () => {
     expect(wrapper.text()).toContain('100% Sold Out')
     expect(blastButton?.attributes('disabled')).toBeUndefined()
   })
+
+  it('displays verifiable product value guarantees instead of inflated vanity stats in #impact-stats', () => {
+    const wrapper = mount(LandingPage, {
+      global: {
+        stubs: {
+          'router-link': true,
+        },
+      },
+    })
+
+    const statsSection = wrapper.find('#impact-stats')
+    expect(statsSection.exists()).toBe(true)
+
+    const statsText = statsSection.text()
+    expect(statsText).toContain('Up to 70%')
+    expect(statsText).toContain('Off Fresh Daily Meals')
+    expect(statsText).toContain('< 60 Secs')
+    expect(statsText).toContain('To Post a Meal Deal')
+    expect(statsText).toContain('95%')
+    expect(statsText).toContain('Payout Kept by Sellers')
+    expect(statsText).toContain('100%')
+    expect(statsText).toContain('4-Digit Code Protected')
+
+    expect(statsText).not.toContain('15,420+')
+    expect(statsText).not.toContain('24,500,000')
+  })
 })

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch, computed } from 'vue'
 import { refDebounced } from '@vueuse/core'
+import { useAuthStore } from '@/stores/auth'
 import AdminLayout from '../components/AdminLayout.vue'
 import { useAdminVendors, useToggleVerifyVendor, useUnsuspendVendor } from '../composables/useAdminQuery'
 
@@ -25,6 +26,8 @@ interface VendorRecord {
   phone?: string
   isBlocked: boolean
 }
+
+const authStore = useAuthStore()
 
 const page = ref(1)
 const pageSize = ref(10)
@@ -251,6 +254,14 @@ const confirmUnsuspend = async () => {
                   </span>
                 </td>
                 <td class="py-4 px-6 text-right space-x-1.5">
+                  <router-link
+                    v-if="authStore.user?.role === 'superadmin'"
+                    :to="{ path: '/admin/audit-logs', query: { targetId: v.id, targetName: v.name } }"
+                    class="text-xs font-bold text-text-sub hover:text-text-main hover:bg-surface-base px-2 py-1.5 rounded-lg transition-colors"
+                  >
+                    Audit
+                  </router-link>
+
                   <button
                     v-if="v.isSuspended || (v.vendorStrikeCount ?? 0) > 0"
                     @click="openUnsuspendModal(v)"

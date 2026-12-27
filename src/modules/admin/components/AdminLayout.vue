@@ -144,6 +144,15 @@ onUnmounted(() => {
         </router-link>
 
         <router-link
+          v-if="isSuperAdmin"
+          to="/admin/audit-logs"
+          active-class="bg-orange-600/10 text-orange-500 border border-orange-500/20"
+          class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-sub hover:text-text-main hover:bg-surface-raised border border-transparent transition-all"
+        >
+          <span class="text-lg">📜</span> Audit Logs
+        </router-link>
+
+        <router-link
           v-if="hasPerm('manage_vendors')"
           to="/admin/vendors"
           active-class="bg-orange-600/10 text-orange-500 border border-orange-500/20"

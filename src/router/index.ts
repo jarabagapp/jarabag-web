@@ -117,6 +117,17 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/admin/audit-logs',
+    name: 'admin-audit-logs',
+    component: () => import('@/modules/admin/views/AuditLogsManagement.vue'),
+    meta: {
+      title: 'Audit Logs — Jarabag Admin',
+      requiresAdmin: true,
+      requiresSuperAdmin: true,
+      scrollTop: true,
+    },
+  },
+  {
     path: '/admin/wallets',
     name: 'admin-wallets',
     component: () => import('@/modules/admin/views/WalletManagement.vue'),
@@ -211,6 +222,9 @@ router.beforeEach((to) => {
     if (auth.user?.role !== 'admin' && auth.user?.role !== 'superadmin') {
       auth.logout()
       return { name: 'admin-login', query: { redirect: to.fullPath } }
+    }
+    if (to.meta.requiresSuperAdmin && auth.user?.role !== 'superadmin') {
+      return '/admin'
     }
   }
 

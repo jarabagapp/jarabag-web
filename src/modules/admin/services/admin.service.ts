@@ -1,5 +1,13 @@
 import { apiClient } from '@/services/api'
-import type { User, WalletTransaction, Role, EmailTemplate, EmailSchedule } from '@/types'
+import type {
+  User,
+  WalletTransaction,
+  Role,
+  EmailTemplate,
+  EmailSchedule,
+  AdminAuditLog,
+  AdminActorSummary,
+} from '@/types'
 
 export interface ListParams {
   page?: number
@@ -10,6 +18,15 @@ export interface ListParams {
   isDisputed?: string
   hasDispute?: string
   search?: string
+}
+
+export interface AuditLogListParams extends ListParams {
+  targetType?: string
+  action?: string
+  actorId?: string
+  targetId?: string
+  startDate?: string
+  endDate?: string
 }
 
 export interface ResolveDisputePayload {
@@ -272,6 +289,19 @@ export class AdminService {
     dto: BroadcastNotificationPayload,
   ): Promise<{ sentToUsers: number; message: string }> {
     const { data } = await apiClient.post('/admin/notifications/broadcast', dto)
+    return data.data || data
+  }
+
+  // Audit Logs (Superadmin)
+  static async getAuditLogs(params: AuditLogListParams): Promise<{
+    logs: AdminAuditLog[]
+    total: number
+    page: number
+    pageSize: number
+    totalPages: number
+    admins: AdminActorSummary[]
+  }> {
+    const { data } = await apiClient.get('/admin/audit-logs', { params })
     return data.data || data
   }
 }
